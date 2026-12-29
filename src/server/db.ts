@@ -299,32 +299,17 @@ function seedMinimalData(db: Database.Database): void {
 
   if (clientCount === 0) {
     const client1Id = 'cli-demo-1';
-    const client2Id = 'cli-demo-2';
     db.prepare(`
       INSERT INTO clients (id, name, rut, address, phone, email, notes, created_at, updated_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
       client1Id,
-      'Julián Segovia',
-      '18.456.789-2',
-      'Av. Irarrázaval 3210, Ñuñoa',
-      '+56 9 1234 5678',
-      'julian.segovia@correo.cl',
-      'Prefiere confirmación por WhatsApp.',
-      now,
-      now
-    );
-    db.prepare(`
-      INSERT INTO clients (id, name, rut, address, phone, email, notes, created_at, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).run(
-      client2Id,
-      'Camila Herrera',
-      '',
-      'Las Condes, Santiago',
-      '+56 9 8765 4321',
-      'camila.herrera@correo.cl',
-      '',
+      'Cliente Prueba',
+      '99.999.999-9',
+      'Dirección de prueba 123',
+      '+56 9 0000 0000',
+      'cliente@prueba.cl',
+      'Registro de ejemplo.',
       now,
       now
     );
@@ -333,9 +318,7 @@ function seedMinimalData(db: Database.Database): void {
       INSERT INTO vehicles (id, client_id, brand_model, plate, year, vin, mileage, created_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `);
-    insertVehicle.run('veh-demo-1', client1Id, 'Subaru Forester 2.0', 'PXYZ-12', '2019', '', 84500, now);
-    insertVehicle.run('veh-demo-2', client1Id, 'Suzuki Vitara 1.6', 'KZRT-34', '2021', '', 42100, now);
-    insertVehicle.run('veh-demo-3', client2Id, 'Toyota Corolla Cross', 'AB 123 CD', '2023', '', 21400, now);
+    insertVehicle.run('veh-demo-1', client1Id, 'Auto', 'XXXX-00', '2020', '', 50000, now);
   }
 
   if (budgetCount === 0) {
@@ -365,12 +348,12 @@ function seedMinimalData(db: Database.Database): void {
         created_at, updated_at
       ) VALUES (
         ?, ?, 'PRESUPUESTO', ?, 30, 'draft',
-        'cli-demo-1', 'Julián Segovia', '18.456.789-2', 'Av. Irarrázaval 3210, Ñuñoa', '+56 9 1234 5678', 'julian.segovia@correo.cl',
-        'veh-demo-1', 'Subaru Forester 2.0', 'PXYZ-12',
+        'cli-demo-1', 'Cliente Prueba', '99.999.999-9', 'Dirección de prueba 123', '+56 9 0000 0000', 'cliente@prueba.cl',
+        'veh-demo-1', 'Auto', 'XXXX-00',
         0, '', '',
         1, 3500,
         10, 1, 19,
-        'Se observó una leve transpiración de aceite en tapa de válvulas.', 'Gracias por su confianza. Este presupuesto es válido por 30 días.',
+        'Comentario de ejemplo.', 'Gracias por su confianza. Este presupuesto es válido por 30 días.',
         ?, ?, ?, ?, ?, ?,
         ?, ?
       )
