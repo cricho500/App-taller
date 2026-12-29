@@ -1,0 +1,6 @@
+{
+  "name": "Gestor de Taller",
+  "description": "Aplicación de escritorio para gestión de taller mecánico con presupuestos, informes técnicos, clientes, vehículos, catálogo, exportación PDF vectorial y base de datos SQLite portable.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
