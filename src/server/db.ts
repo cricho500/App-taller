@@ -11,8 +11,8 @@ import type {
   TechnicalReport,
   Vehicle,
   WorkshopSettings,
-} from '../shared/types';
-import { buildNextCorrelative, calculateBudgetTotals, todayIsoDate } from '../shared/calculations';
+} from '../shared/types.ts';
+import { buildNextCorrelative, calculateBudgetTotals, todayIsoDate } from '../shared/calculations.ts';
 
 export const DATA_DIR = path.resolve(process.cwd(), process.env.GESTOR_DATA_DIR || 'data');
 export const DB_PATH = path.join(DATA_DIR, 'gestor_taller.db');

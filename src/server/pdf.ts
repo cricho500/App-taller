@@ -1,14 +1,14 @@
 import PDFDocument from 'pdfkit';
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Budget, FindingSeverity, TechnicalReport, WorkshopSettings } from '../shared/types';
+import type { Budget, FindingSeverity, TechnicalReport, WorkshopSettings } from '../shared/types.ts';
 import {
   calculateBudgetTotals,
   formatCLP,
   formatDriverLine,
   formatSpanishDate,
-} from '../shared/calculations';
-import { EVIDENCE_DIR, LOGOS_DIR, resolveSafePath, safeFolderName } from './db';
+} from '../shared/calculations.ts';
+import { EVIDENCE_DIR, LOGOS_DIR, resolveSafePath, safeFolderName } from './db.ts';
 
 const COLORS = {
   ink: '#0F172A',
@@ -96,15 +96,40 @@ function drawDocumentHeader(
   rightY = doc.y + 6;
 
   for (const [label, value] of metaLines) {
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(8.5)
-      .fillColor(COLORS.ink)
-      .text(`${label}: `, rightX, rightY, { width: rightWidth, align: 'right', continued: true })
-      .font('Helvetica')
-      .fillColor(COLORS.body)
-      .text(value);
-    rightY = doc.y + 2;
+    const labelText = `${label}: `;
+    const valueText = String(value ?? '');
+    doc.fontSize(8.5);
+    doc.font('Helvetica-Bold');
+    const labelWidth = doc.widthOfString(labelText);
+    doc.font('Helvetica');
+    const valueWidth = doc.widthOfString(valueText);
+
+    const rowRight = rightX + rightWidth;
+    const totalWidth = labelWidth + valueWidth;
+
+    if (totalWidth <= rightWidth) {
+      const startX = rowRight - totalWidth;
+      doc
+        .font('Helvetica-Bold')
+        .fillColor(COLORS.ink)
+        .text(labelText, startX, rightY, { lineBreak: false });
+      doc
+        .font('Helvetica')
+        .fillColor(COLORS.body)
+        .text(valueText, rowRight - valueWidth, rightY, { lineBreak: false });
+      rightY += 13;
+    } else {
+      doc
+        .font('Helvetica-Bold')
+        .fillColor(COLORS.ink)
+        .text(labelText.trimEnd(), rightX, rightY, { width: rightWidth, align: 'right' });
+      rightY = doc.y + 1;
+      doc
+        .font('Helvetica')
+        .fillColor(COLORS.body)
+        .text(valueText, rightX, rightY, { width: rightWidth, align: 'right' });
+      rightY = doc.y + 3;
+    }
   }
 
   const dividerY = Math.max(leftY, rightY) + 12;

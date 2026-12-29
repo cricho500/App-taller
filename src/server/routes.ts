@@ -41,9 +41,9 @@ import {
   updateEvidenceCaption,
   updateSettings,
   updateVehicle,
-} from './db';
-import { generateBudgetPdfBuffer, generateReportPdfBuffer } from './pdf';
-import { streamReportZip } from './zip';
+} from './db.ts';
+import { generateBudgetPdfBuffer, generateReportPdfBuffer } from './pdf.ts';
+import { streamReportZip } from './zip.ts';
 
 export const apiRouter = express.Router();
 

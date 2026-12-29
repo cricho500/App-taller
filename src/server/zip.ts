@@ -1,9 +1,9 @@
 import { ZipArchive } from 'archiver';
 import fs from 'node:fs';
 import type { Response } from 'express';
-import type { TechnicalReport, WorkshopSettings } from '../shared/types';
-import { EVIDENCE_DIR, resolveSafePath, safeFolderName } from './db';
-import { generateReportPdfBuffer } from './pdf';
+import type { TechnicalReport, WorkshopSettings } from '../shared/types.ts';
+import { EVIDENCE_DIR, resolveSafePath, safeFolderName } from './db.ts';
+import { generateReportPdfBuffer } from './pdf.ts';
 
 /**
  * Streams a ZIP archive containing the vector PDF report plus original evidence videos/photos.

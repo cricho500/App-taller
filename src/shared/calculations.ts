@@ -1,4 +1,4 @@
-import type { BudgetLaborItem, BudgetPartItem } from './types';
+import type { BudgetLaborItem, BudgetPartItem } from './types.ts';
 
 export interface BudgetTotalsInput {
   parts: Pick<BudgetPartItem, 'quantity' | 'unitPriceNet'>[];
