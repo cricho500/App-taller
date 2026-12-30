@@ -472,42 +472,42 @@ export function PresupuestoTab({
           <button
             type="button"
             onClick={handleNewBudget}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <FilePlus2 className="h-4 w-4 text-slate-500" />
+            <FilePlus2 className="h-4 w-4 text-slate-500 dark:text-slate-400" />
             Nuevo Presupuesto
           </button>
           <button
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
           >
-            <Save className="h-4 w-4 text-[#1D63DC]" />
+            <Save className="h-4 w-4 text-[#1D63DC] dark:text-blue-400" />
             {saving ? 'Guardando...' : draft.id ? 'Actualizar' : 'Guardar'}
           </button>
           {draft.id ? (
             <button
               type="button"
               onClick={handleDuplicateCurrent}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Copy className="h-4 w-4 text-slate-500" />
+              <Copy className="h-4 w-4 text-slate-500 dark:text-slate-400" />
               Duplicar
             </button>
           ) : null}
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <History className="h-4 w-4 text-slate-500" />
+            <History className="h-4 w-4 text-slate-500 dark:text-slate-400" />
             Historial ({budgets.length})
           </button>
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-slate-500 tabular-nums">
-          <span className="font-mono font-medium text-slate-700">{draft.number || '—'}</span>
+        <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+          <span className="font-mono font-medium text-slate-700 dark:text-slate-200">{draft.number || '—'}</span>
           <span aria-hidden="true">·</span>
           <span>{draft.id ? 'Guardado en SQLite' : 'Borrador nuevo'}</span>
         </div>
@@ -518,8 +518,8 @@ export function PresupuestoTab({
         {/* LEFT COLUMN: FORM */}
         <div className="xl:col-span-6 space-y-5">
           {/* Card 1: Datos del Cliente */}
-          <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-            <h2 className="text-base font-bold text-slate-900 pb-3 border-b border-slate-100">
+          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 pb-3 border-b border-slate-100 dark:border-slate-800">
               Datos del Cliente
             </h2>
 
@@ -530,7 +530,7 @@ export function PresupuestoTab({
                   Buscar Cliente Existente
                 </label>
                 <div className="relative">
-                  <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="h-4 w-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="budget-client-search"
                     type="text"
@@ -546,7 +546,7 @@ export function PresupuestoTab({
                   />
                 </div>
                 {clientMenuOpen && filteredClients.length > 0 ? (
-                  <div className="absolute z-20 mt-1 w-full rounded-lg border border-slate-200 bg-white shadow-lg max-h-56 overflow-y-auto">
+                  <div className="absolute z-20 mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg max-h-56 overflow-y-auto">
                     {filteredClients.map((c) => (
                       <button
                         key={c.id}
@@ -555,10 +555,10 @@ export function PresupuestoTab({
                           e.preventDefault();
                           handleSelectClient(c);
                         }}
-                        className="w-full text-left px-3 py-2.5 hover:bg-slate-50 border-b border-slate-100 last:border-b-0 cursor-pointer"
+                        className="w-full text-left px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-b-0 cursor-pointer"
                       >
-                        <div className="text-sm font-semibold text-slate-900">{c.name}</div>
-                        <div className="text-xs text-slate-500 truncate">
+                        <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">{c.name}</div>
+                        <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
                           {c.vehicles.length > 0
                             ? c.vehicles
                                 .map((v) => `${v.brandModel}${v.plate ? ` (${v.plate})` : ''}`)
@@ -709,7 +709,7 @@ export function PresupuestoTab({
             </div>
 
             {/* Conductor / Quien entrega switch */}
-            <div className="pt-4 border-t border-slate-100 space-y-3">
+            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
               <ToggleSwitch
                 id="budget-driver-toggle"
                 checked={draft.hasDriver}
@@ -755,8 +755,8 @@ export function PresupuestoTab({
           </section>
 
           {/* Card 2: Detalles del Presupuesto */}
-          <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-            <h2 className="text-base font-bold text-slate-900 pb-3 border-b border-slate-100">
+          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 pb-3 border-b border-slate-100 dark:border-slate-800">
               Detalles del Presupuesto
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -837,13 +837,13 @@ export function PresupuestoTab({
           </section>
 
           {/* Card 3: Repuestos e Insumos */}
-          <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-            <h2 className="text-base font-bold text-slate-900 pb-3 border-b border-slate-100">
+          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 pb-3 border-b border-slate-100 dark:border-slate-800">
               Repuestos e Insumos
             </h2>
 
             {/* Base Supplies Toggle (ON by default) */}
-            <div className="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+            <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 rounded-lg p-3.5">
               <ToggleSwitch
                 id="budget-supplies-toggle"
                 checked={draft.suppliesEnabled}
@@ -859,7 +859,7 @@ export function PresupuestoTab({
                 {draft.parts.map((part, idx) => (
                   <div
                     key={part.id}
-                    className="grid grid-cols-12 gap-2.5 items-end bg-slate-50/70 border border-slate-200/70 rounded-lg p-3"
+                    className="grid grid-cols-12 gap-2.5 items-end bg-slate-50/70 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/80 rounded-lg p-3"
                   >
                     <div className="col-span-12 sm:col-span-6">
                       <label htmlFor={`part-desc-${part.id}`} className="field-label">
@@ -939,7 +939,7 @@ export function PresupuestoTab({
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Sin repuestos agregados aún. Agrega consumibles puntuales (limpiafrenos, WD-40, filtros) desde el catálogo o manualmente.
               </p>
             )}
@@ -947,7 +947,7 @@ export function PresupuestoTab({
             {/* Catalog autocomplete for parts */}
             <div className="relative">
               <div className="relative">
-                <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="h-4 w-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   aria-label="Buscar repuesto en catálogo"
@@ -963,7 +963,7 @@ export function PresupuestoTab({
                 />
               </div>
               {partMenuOpen && filteredCatalogParts.length > 0 ? (
-                <div className="absolute z-20 mt-1 w-full rounded-lg border border-slate-200 bg-white shadow-lg max-h-52 overflow-y-auto">
+                <div className="absolute z-20 mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg max-h-52 overflow-y-auto">
                   {filteredCatalogParts.map((item) => (
                     <button
                       key={item.id}
@@ -972,15 +972,15 @@ export function PresupuestoTab({
                         e.preventDefault();
                         handleAddPartFromCatalog(item);
                       }}
-                      className="w-full flex items-center justify-between gap-4 px-3 py-2 text-left text-sm hover:bg-slate-50 border-b border-slate-100 last:border-b-0 cursor-pointer"
+                      className="w-full flex items-center justify-between gap-4 px-3 py-2 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-b-0 cursor-pointer"
                     >
-                      <span className="truncate text-slate-900">
+                      <span className="truncate text-slate-900 dark:text-slate-100">
                         {item.description}
                         {item.sku ? (
-                          <span className="ml-2 text-xs font-mono text-slate-400">{item.sku}</span>
+                          <span className="ml-2 text-xs font-mono text-slate-400 dark:text-slate-500">{item.sku}</span>
                         ) : null}
                       </span>
-                      <span className="font-mono text-xs font-semibold text-[#1D63DC] tabular-nums shrink-0">
+                      <span className="font-mono text-xs font-semibold text-[#1D63DC] dark:text-blue-400 tabular-nums shrink-0">
                         {formatCLP(item.netPrice)} neto
                       </span>
                     </button>
@@ -992,7 +992,7 @@ export function PresupuestoTab({
             <button
               type="button"
               onClick={handleAddManualPart}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-[#1D63DC] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#1D63DC] dark:hover:text-blue-400 transition-colors cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               Añadir Ítem Manual
@@ -1000,8 +1000,8 @@ export function PresupuestoTab({
           </section>
 
           {/* Card 4: Mano de Obra */}
-          <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-            <h2 className="text-base font-bold text-slate-900 pb-3 border-b border-slate-100">
+          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 pb-3 border-b border-slate-100 dark:border-slate-800">
               Mano de Obra
             </h2>
 
@@ -1010,7 +1010,7 @@ export function PresupuestoTab({
                 {draft.labor.map((lab, idx) => (
                   <div
                     key={lab.id}
-                    className="grid grid-cols-12 gap-2.5 items-end bg-slate-50/70 border border-slate-200/70 rounded-lg p-3"
+                    className="grid grid-cols-12 gap-2.5 items-end bg-slate-50/70 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/80 rounded-lg p-3"
                   >
                     <div className="col-span-12 sm:col-span-8">
                       <label htmlFor={`lab-desc-${lab.id}`} className="field-label">
@@ -1069,14 +1069,14 @@ export function PresupuestoTab({
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Sin tareas de mano de obra aún. Agrega desde el catálogo o manualmente.
               </p>
             )}
 
             <div className="relative">
               <div className="relative">
-                <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="h-4 w-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   aria-label="Buscar mano de obra en catálogo"
@@ -1092,7 +1092,7 @@ export function PresupuestoTab({
                 />
               </div>
               {laborMenuOpen && filteredCatalogLabor.length > 0 ? (
-                <div className="absolute z-20 mt-1 w-full rounded-lg border border-slate-200 bg-white shadow-lg max-h-52 overflow-y-auto">
+                <div className="absolute z-20 mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg max-h-52 overflow-y-auto">
                   {filteredCatalogLabor.map((item) => (
                     <button
                       key={item.id}
@@ -1101,10 +1101,10 @@ export function PresupuestoTab({
                         e.preventDefault();
                         handleAddLaborFromCatalog(item);
                       }}
-                      className="w-full flex items-center justify-between gap-4 px-3 py-2 text-left text-sm hover:bg-slate-50 border-b border-slate-100 last:border-b-0 cursor-pointer"
+                      className="w-full flex items-center justify-between gap-4 px-3 py-2 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-b-0 cursor-pointer"
                     >
-                      <span className="truncate text-slate-900">{item.description}</span>
-                      <span className="font-mono text-xs font-semibold text-[#1D63DC] tabular-nums shrink-0">
+                      <span className="truncate text-slate-900 dark:text-slate-100">{item.description}</span>
+                      <span className="font-mono text-xs font-semibold text-[#1D63DC] dark:text-blue-400 tabular-nums shrink-0">
                         {formatCLP(item.netPrice)} neto
                       </span>
                     </button>
@@ -1116,7 +1116,7 @@ export function PresupuestoTab({
             <button
               type="button"
               onClick={handleAddManualLabor}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-[#1D63DC] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#1D63DC] dark:hover:text-blue-400 transition-colors cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               Añadir Ítem Manual
@@ -1124,8 +1124,8 @@ export function PresupuestoTab({
           </section>
 
           {/* Card 5: Totales y Comentarios */}
-          <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-            <h2 className="text-base font-bold text-slate-900 pb-3 border-b border-slate-100">
+          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 pb-3 border-b border-slate-100 dark:border-slate-800">
               Totales y Comentarios
             </h2>
 
@@ -1148,7 +1148,7 @@ export function PresupuestoTab({
                 }
                 className="field-input font-mono tabular-nums"
               />
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Aplica exclusivamente a Mano de Obra (no afecta repuestos ni insumos).
               </p>
             </div>
@@ -1158,9 +1158,9 @@ export function PresupuestoTab({
                 type="checkbox"
                 checked={draft.applyIva}
                 onChange={(e) => setDraft({ ...draft, applyIva: e.target.checked })}
-                className="h-4 w-4 rounded border-slate-300 text-[#1D63DC] accent-[#1D63DC]"
+                className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-[#1D63DC] accent-[#1D63DC]"
               />
-              <span className="text-sm font-semibold text-slate-900">
+              <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Aplicar IVA ({draft.ivaRate}%)
               </span>
             </label>
@@ -1197,7 +1197,7 @@ export function PresupuestoTab({
         {/* RIGHT COLUMN: LIVE PREVIEW */}
         <div className="xl:col-span-6 xl:sticky xl:top-20 space-y-4">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-lg font-bold text-slate-800">Vista Previa</h2>
+            <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100">Vista Previa</h2>
             <button
               type="button"
               onClick={handleExportPdf}
@@ -1241,20 +1241,20 @@ export function PresupuestoTab({
       {/* History Slide-Over Drawer */}
       {historyOpen ? (
         <div
-          className="fixed inset-0 z-40 flex justify-end bg-slate-900/30"
+          className="fixed inset-0 z-40 flex justify-end bg-slate-900/30 dark:bg-black/60"
           role="dialog"
           aria-modal="true"
           aria-label="Historial de presupuestos"
           onClick={() => setHistoryOpen(false)}
         >
           <div
-            className="w-full max-w-lg bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col"
+            className="w-full max-w-lg bg-white dark:bg-slate-900 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
               <div>
-                <h3 className="text-base font-bold text-slate-900">Historial de Presupuestos</h3>
-                <p className="text-xs text-slate-500">
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Historial de Presupuestos</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {budgets.length} registros almacenados localmente en SQLite
                 </p>
               </div>
@@ -1262,15 +1262,15 @@ export function PresupuestoTab({
                 type="button"
                 aria-label="Cerrar historial"
                 onClick={() => setHistoryOpen(false)}
-                className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
+                className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="px-6 py-3 border-b border-slate-100">
+            <div className="px-6 py-3 border-b border-slate-100 dark:border-slate-800">
               <div className="relative">
-                <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="h-4 w-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={historySearch}
@@ -1281,32 +1281,32 @@ export function PresupuestoTab({
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
+            <div className="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
               {filteredHistory.length === 0 ? (
-                <div className="p-8 text-center text-sm text-slate-500">
+                <div className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
                   No se encontraron presupuestos.
                 </div>
               ) : (
                 filteredHistory.map((b) => (
-                  <div key={b.id} className="px-6 py-4 hover:bg-slate-50 transition-colors">
+                  <div key={b.id} className="px-6 py-4 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2 text-xs text-slate-500 tabular-nums">
-                          <span className="font-mono font-semibold text-slate-900">{b.number}</span>
+                        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                          <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">{b.number}</span>
                           <span aria-hidden="true">·</span>
                           <span>{b.issueDate}</span>
                           <span aria-hidden="true">·</span>
                           <span>{b.applyIva ? 'Con IVA' : 'Sin IVA'}</span>
                         </div>
-                        <div className="text-sm font-semibold text-slate-900 mt-1 truncate">
+                        <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1 truncate">
                           {b.clientName}
                         </div>
-                        <div className="text-xs text-slate-500 truncate">
+                        <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
                           {b.vehicleLabel || 'Sin vehículo'}
                           {b.plate ? ` · ${b.plate}` : ''}
                         </div>
                       </div>
-                      <div className="font-mono font-bold text-sm text-slate-900 tabular-nums shrink-0">
+                      <div className="font-mono font-bold text-sm text-slate-900 dark:text-slate-100 tabular-nums shrink-0">
                         {formatCLP(b.total)}
                       </div>
                     </div>
@@ -1315,21 +1315,21 @@ export function PresupuestoTab({
                       <button
                         type="button"
                         onClick={() => handleOpenBudget(b)}
-                        className="text-xs font-semibold text-[#1D63DC] hover:underline cursor-pointer"
+                        className="text-xs font-semibold text-[#1D63DC] dark:text-blue-400 hover:underline cursor-pointer"
                       >
                         Abrir
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDuplicateFromHistory(b)}
-                        className="text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+                        className="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 cursor-pointer"
                       >
                         Duplicar
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDeleteFromHistory(b)}
-                        className="text-xs font-medium text-red-600 hover:underline ml-auto cursor-pointer"
+                        className="text-xs font-medium text-red-600 dark:text-red-400 hover:underline ml-auto cursor-pointer"
                       >
                         Eliminar
                       </button>

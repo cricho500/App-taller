@@ -52,7 +52,7 @@ export function PdfPreviewSheet(props: PdfPreviewSheetProps) {
   return (
     <article
       aria-label="Vista previa del presupuesto"
-      className="bg-white border border-slate-200 rounded-xl shadow-[0_6px_24px_-12px_rgba(15,23,42,0.12)] p-7 sm:p-9 text-slate-900"
+      className="bg-white border border-slate-200 dark:border-slate-700 rounded-xl shadow-[0_6px_24px_-12px_rgba(15,23,42,0.12)] dark:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.65)] p-7 sm:p-9 text-slate-900"
     >
       {/* Document Header */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6 pb-6 border-b border-slate-200">

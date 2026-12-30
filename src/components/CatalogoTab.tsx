@@ -98,39 +98,39 @@ export function CatalogoTab({ catalog, onCatalogChanged, onNotify }: CatalogoTab
   };
 
   const renderColumn = (title: string, items: CatalogItem[]) => (
-    <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-      <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-        <h3 className="text-base font-bold text-slate-900">{title}</h3>
-        <span className="text-xs text-slate-500 tabular-nums">{items.length} ítems</span>
+    <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+      <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{title}</h3>
+        <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">{items.length} ítems</span>
       </div>
 
       {items.length === 0 ? (
-        <p className="text-sm text-slate-500 py-4">No hay ítems en esta categoría.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 py-4">No hay ítems en esta categoría.</p>
       ) : (
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-slate-100 dark:divide-slate-800">
           {items.map((item) => (
             <div
               key={item.id}
               className="flex items-center justify-between gap-4 py-3"
             >
               <div className="min-w-0">
-                <div className="text-sm font-medium text-slate-900 truncate">
+                <div className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
                   {item.description}
                 </div>
-                <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500 mt-0.5 tabular-nums">
-                  <span className="font-mono font-semibold text-[#1D63DC]">
+                <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                  <span className="font-mono font-semibold text-[#1D63DC] dark:text-blue-400">
                     {formatCLP(item.netPrice)} neto
                   </span>
                   {item.sku ? (
                     <>
                       <span aria-hidden="true">·</span>
-                      <span className="font-mono text-slate-400">SKU {item.sku}</span>
+                      <span className="font-mono text-slate-400 dark:text-slate-500">SKU {item.sku}</span>
                     </>
                   ) : null}
                   {item.internalCost !== null ? (
                     <>
                       <span aria-hidden="true">·</span>
-                      <span className="text-slate-400">
+                      <span className="text-slate-400 dark:text-slate-500">
                         Costo int.: {formatCLP(item.internalCost)}
                       </span>
                     </>
@@ -143,7 +143,7 @@ export function CatalogoTab({ catalog, onCatalogChanged, onNotify }: CatalogoTab
                   type="button"
                   aria-label={`Editar ${item.description}`}
                   onClick={() => handleEdit(item)}
-                  className="p-2 rounded-lg text-[#1D63DC] hover:bg-blue-50 transition-colors cursor-pointer"
+                  className="p-2 rounded-lg text-[#1D63DC] dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50 transition-colors cursor-pointer"
                 >
                   <Pencil className="h-4 w-4" />
                 </button>
@@ -151,7 +151,7 @@ export function CatalogoTab({ catalog, onCatalogChanged, onNotify }: CatalogoTab
                   type="button"
                   aria-label={`Eliminar ${item.description}`}
                   onClick={() => handleDelete(item)}
-                  className="p-2 rounded-lg text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                  className="p-2 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 transition-colors cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -166,13 +166,13 @@ export function CatalogoTab({ catalog, onCatalogChanged, onNotify }: CatalogoTab
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Add / Edit Item */}
-      <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
               {editingId ? 'Editar Ítem del Catálogo' : 'Añadir Ítem al Catálogo'}
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Todos los precios de venta se almacenan en valor neto (sin IVA).
             </p>
           </div>
@@ -180,7 +180,7 @@ export function CatalogoTab({ catalog, onCatalogChanged, onNotify }: CatalogoTab
             <button
               type="button"
               onClick={resetForm}
-              className="text-xs font-medium text-slate-500 hover:text-slate-900 cursor-pointer"
+              className="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 cursor-pointer"
             >
               Cancelar edición
             </button>
@@ -275,14 +275,14 @@ export function CatalogoTab({ catalog, onCatalogChanged, onNotify }: CatalogoTab
       {/* Search bar */}
       <div className="flex justify-end">
         <div className="relative w-full sm:w-72">
-          <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="h-4 w-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             aria-label="Buscar en catálogo"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filtrar por descripción o SKU..."
-            className="field-input pl-9 bg-white"
+            className="field-input pl-9 bg-white dark:bg-slate-900"
           />
         </div>
       </div>

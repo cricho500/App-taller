@@ -12,12 +12,14 @@ export function ToggleSwitch({ id, checked, onChange, label, description }: Togg
       <div className="min-w-0">
         <label
           htmlFor={id}
-          className="text-sm font-semibold text-slate-900 cursor-pointer select-none"
+          className="text-sm font-semibold text-slate-900 dark:text-slate-100 cursor-pointer select-none"
         >
           {label}
         </label>
         {description ? (
-          <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{description}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+            {description}
+          </p>
         ) : null}
       </div>
       <button
@@ -28,7 +30,7 @@ export function ToggleSwitch({ id, checked, onChange, label, description }: Togg
         aria-label={label}
         onClick={() => onChange(!checked)}
         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-150 ${
-          checked ? 'bg-[#1D63DC]' : 'bg-slate-300'
+          checked ? 'bg-[#1D63DC] dark:bg-blue-500' : 'bg-slate-300 dark:bg-slate-600'
         }`}
       >
         <span

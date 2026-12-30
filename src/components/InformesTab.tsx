@@ -117,9 +117,9 @@ function reportToDraft(r: TechnicalReport): ReportDraft {
 }
 
 const SEVERITY_META: Record<FindingSeverity, { label: string; colorClass: string }> = {
-  info: { label: 'Informativo', colorClass: 'text-blue-700' },
-  warning: { label: 'Atención', colorClass: 'text-amber-700' },
-  critical: { label: 'Crítico', colorClass: 'text-red-700' },
+  info: { label: 'Informativo', colorClass: 'text-blue-700 dark:text-blue-400' },
+  warning: { label: 'Atención', colorClass: 'text-amber-700 dark:text-amber-400' },
+  critical: { label: 'Crítico', colorClass: 'text-red-700 dark:text-red-400' },
 };
 
 function formatFileSize(bytes: number): string {
@@ -400,9 +400,9 @@ export function InformesTab({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* LEFT SIDEBAR: Report List */}
-      <aside className="lg:col-span-4 xl:col-span-3 bg-white border border-slate-200 rounded-xl p-4 space-y-4">
+      <aside className="lg:col-span-4 xl:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-slate-900">Informes ({reports.length})</h2>
+          <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">Informes ({reports.length})</h2>
           <button
             type="button"
             onClick={handleNewReport}
@@ -414,7 +414,7 @@ export function InformesTab({
         </div>
 
         <div className="relative">
-          <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="h-4 w-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             aria-label="Buscar informe"
@@ -425,9 +425,9 @@ export function InformesTab({
           />
         </div>
 
-        <div className="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+        <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[540px] overflow-y-auto">
           {filteredReports.length === 0 ? (
-            <p className="text-xs text-slate-500 py-6 text-center">
+            <p className="text-xs text-slate-500 dark:text-slate-400 py-6 text-center">
               Sin informes guardados aún. Crea el primero con el botón Nuevo.
             </p>
           ) : (
@@ -437,7 +437,7 @@ export function InformesTab({
                 <div
                   key={r.id}
                   className={`py-3 px-2.5 rounded-lg transition-colors ${
-                    active ? 'bg-blue-50/80' : 'hover:bg-slate-50'
+                    active ? 'bg-blue-50/80 dark:bg-blue-500/15' : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'
                   }`}
                 >
                   <button
@@ -448,14 +448,14 @@ export function InformesTab({
                     }}
                     className="w-full text-left cursor-pointer"
                   >
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500 tabular-nums">
-                      <span className="font-mono font-semibold text-slate-900">{r.number}</span>
+                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                      <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">{r.number}</span>
                       <span>{r.issueDate}</span>
                     </div>
-                    <div className="text-sm font-semibold text-slate-900 truncate mt-0.5">
+                    <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate mt-0.5">
                       {r.clientName}
                     </div>
-                    <div className="text-xs text-slate-500 truncate mt-0.5">
+                    <div className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
                       {r.vehicleLabel || 'Sin vehículo'}
                       {r.plate ? ` · ${r.plate}` : ''}
                       {r.evidence.length > 0 ? ` · ${r.evidence.length} adj.` : ''}
@@ -466,7 +466,7 @@ export function InformesTab({
                       type="button"
                       aria-label={`Eliminar informe ${r.number}`}
                       onClick={() => handleDeleteReport(r)}
-                      className="text-[11px] font-medium text-red-600 hover:underline cursor-pointer"
+                      className="text-[11px] font-medium text-red-600 dark:text-red-400 hover:underline cursor-pointer"
                     >
                       Eliminar
                     </button>
@@ -481,14 +481,14 @@ export function InformesTab({
       {/* MAIN EDITOR */}
       <div className="lg:col-span-8 xl:col-span-9 space-y-5">
         {/* Actions Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-5 py-3.5">
-          <div className="text-xs text-slate-500 tabular-nums">
-            <span className="font-mono text-sm font-bold text-slate-900 mr-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-5 py-3.5">
+          <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+            <span className="font-mono text-sm font-bold text-slate-900 dark:text-slate-100 mr-2">
               {draft.number || '—'}
             </span>
             <span>
               Evidencia local en{' '}
-              <span className="font-mono text-slate-700">
+              <span className="font-mono text-slate-700 dark:text-slate-300">
                 evidencias/{draft.number || 'nuevo'}
               </span>
             </span>
@@ -499,9 +499,9 @@ export function InformesTab({
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 hover:bg-slate-50 cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
             >
-              <Save className="h-4 w-4 text-[#1D63DC]" />
+              <Save className="h-4 w-4 text-[#1D63DC] dark:text-blue-400" />
               {saving ? 'Guardando...' : 'Guardar'}
             </button>
             <button
@@ -518,7 +518,7 @@ export function InformesTab({
                 type="button"
                 onClick={handleExportZip}
                 disabled={exporting !== null}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 px-4 py-2 text-sm font-semibold text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
               >
                 <FileArchive className="h-4 w-4" />
                 {exporting === 'zip' ? 'Empaquetando...' : 'Exportar ZIP (PDF + Videos)'}
@@ -528,8 +528,8 @@ export function InformesTab({
         </div>
 
         {/* Section 1: Metadata, Client & Vehicle */}
-        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-          <h3 className="text-base font-bold text-slate-900 pb-3 border-b border-slate-100">
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 pb-3 border-b border-slate-100 dark:border-slate-800">
             Datos del Informe
           </h3>
 
@@ -578,7 +578,7 @@ export function InformesTab({
                 className="field-input"
               />
               {clientMenuOpen && filteredClients.length > 0 ? (
-                <div className="absolute z-20 mt-1 w-full rounded-lg border border-slate-200 bg-white shadow-lg max-h-48 overflow-y-auto">
+                <div className="absolute z-20 mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg max-h-48 overflow-y-auto">
                   {filteredClients.map((c) => (
                     <button
                       key={c.id}
@@ -587,10 +587,10 @@ export function InformesTab({
                         e.preventDefault();
                         handleSelectClient(c);
                       }}
-                      className="w-full text-left px-3 py-2 hover:bg-slate-50 border-b border-slate-100 last:border-b-0 cursor-pointer"
+                      className="w-full text-left px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-b-0 cursor-pointer"
                     >
-                      <div className="text-sm font-semibold text-slate-900">{c.name}</div>
-                      <div className="text-xs text-slate-500 truncate">
+                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">{c.name}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
                         {c.vehicles.map((v) => `${v.brandModel} (${v.plate})`).join(' · ')}
                       </div>
                     </button>
@@ -705,7 +705,7 @@ export function InformesTab({
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-100 space-y-3">
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
             <ToggleSwitch
               id="rep-driver-toggle"
               checked={draft.hasDriver}
@@ -763,9 +763,9 @@ export function InformesTab({
         </section>
 
         {/* Section 2: Trabajos realizados */}
-        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <h3 className="text-base font-bold text-slate-900">Trabajos realizados</h3>
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Trabajos realizados</h3>
             <button
               type="button"
               onClick={() =>
@@ -774,7 +774,7 @@ export function InformesTab({
                   works: [...draft.works, { id: `w-${crypto.randomUUID()}`, description: '' }],
                 })
               }
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D63DC] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D63DC] dark:text-blue-400 hover:underline cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               Añadir trabajo
@@ -782,12 +782,12 @@ export function InformesTab({
           </div>
 
           {draft.works.length === 0 ? (
-            <p className="text-xs text-slate-500">Agrega los trabajos o mantenciones efectuadas.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Agrega los trabajos o mantenciones efectuadas.</p>
           ) : (
             <div className="space-y-2.5">
               {draft.works.map((w, idx) => (
                 <div key={w.id} className="flex items-center gap-2.5">
-                  <span className="text-xs font-mono text-slate-400 w-5 text-right shrink-0">
+                  <span className="text-xs font-mono text-slate-400 dark:text-slate-500 w-5 text-right shrink-0">
                     {idx + 1}.
                   </span>
                   <input
@@ -808,7 +808,7 @@ export function InformesTab({
                     onClick={() =>
                       setDraft({ ...draft, works: draft.works.filter((x) => x.id !== w.id) })
                     }
-                    className="p-2.5 rounded-lg text-red-600 hover:bg-red-50 cursor-pointer shrink-0"
+                    className="p-2.5 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 cursor-pointer shrink-0"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -819,9 +819,9 @@ export function InformesTab({
         </section>
 
         {/* Section 3: Hallazgos */}
-        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <h3 className="text-base font-bold text-slate-900">
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
               Hallazgos / Detalles encontrados
             </h3>
             <button
@@ -840,7 +840,7 @@ export function InformesTab({
                   ],
                 })
               }
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D63DC] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D63DC] dark:text-blue-400 hover:underline cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               Añadir hallazgo
@@ -848,7 +848,7 @@ export function InformesTab({
           </div>
 
           {draft.findings.length === 0 ? (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Registra fugas, desgastes u observaciones por severidad y ubicación.
             </p>
           ) : (
@@ -856,7 +856,7 @@ export function InformesTab({
               {draft.findings.map((f, idx) => (
                 <div
                   key={f.id}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end bg-slate-50/70 border border-slate-200/70 rounded-lg p-3"
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end bg-slate-50/70 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/80 rounded-lg p-3"
                 >
                   <div className="sm:col-span-3">
                     <label className="field-label">Severidad</label>
@@ -912,7 +912,7 @@ export function InformesTab({
                           findings: draft.findings.filter((x) => x.id !== f.id),
                         })
                       }
-                      className="h-[38px] w-[38px] inline-flex items-center justify-center rounded-lg text-red-600 hover:bg-red-50 cursor-pointer"
+                      className="h-[38px] w-[38px] inline-flex items-center justify-center rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -938,11 +938,11 @@ export function InformesTab({
         </section>
 
         {/* Section 4: Evidencia (fotos y videos) */}
-        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
-              <h3 className="text-base font-bold text-slate-900">Evidencia (fotos y videos)</h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Evidencia (fotos y videos)</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Los archivos se guardan en disco local ({settings.evidenceDir ? 'data/evidencias/' : 'carpeta del informe'}) para mantener liviano el .db.
               </p>
             </div>
@@ -959,20 +959,20 @@ export function InformesTab({
                 type="button"
                 disabled={uploading}
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
               >
-                <ImagePlus className="h-4 w-4 text-[#1D63DC]" />
+                <ImagePlus className="h-4 w-4 text-[#1D63DC] dark:text-blue-400" />
                 {uploading ? 'Subiendo...' : 'Adjuntar Fotos / Videos'}
               </button>
             </div>
           </div>
 
           {draft.evidence.length === 0 ? (
-            <div className="border border-dashed border-slate-300 rounded-xl py-10 px-6 text-center space-y-2">
-              <p className="text-sm font-medium text-slate-700">
+            <div className="border border-dashed border-slate-300 dark:border-slate-700 rounded-xl py-10 px-6 text-center space-y-2">
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
                 Aún no hay fotos ni videos en este informe.
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Las fotos se incrustan en el PDF vectorial; los videos generan una miniatura automática en el PDF y se incluyen originales en el ZIP.
               </p>
             </div>
@@ -981,9 +981,9 @@ export function InformesTab({
               {draft.evidence.map((ev) => (
                 <div
                   key={ev.id}
-                  className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50/60 flex flex-col"
+                  className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-slate-50/60 dark:bg-slate-800/60 flex flex-col"
                 >
-                  <div className="relative h-40 bg-slate-900/5 flex items-center justify-center overflow-hidden">
+                  <div className="relative h-40 bg-slate-900/5 dark:bg-slate-950/70 flex items-center justify-center overflow-hidden">
                     {ev.mediaType === 'image' ? (
                       <img
                         src={ev.fileUrl}
@@ -1007,7 +1007,7 @@ export function InformesTab({
                         </div>
                       </>
                     ) : (
-                      <div className="flex flex-col items-center gap-1 text-slate-500">
+                      <div className="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
                         <Film className="h-7 w-7" />
                         <span className="text-xs font-medium">Video adjunto</span>
                       </div>
@@ -1023,7 +1023,7 @@ export function InformesTab({
                       aria-label={`Descripción de ${ev.fileName}`}
                       className="field-input text-xs py-1.5"
                     />
-                    <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 mt-auto">
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 mt-auto">
                       <span className="truncate">
                         {ev.fileName} · {formatFileSize(ev.sizeBytes)}
                       </span>
@@ -1031,7 +1031,7 @@ export function InformesTab({
                         type="button"
                         aria-label={`Eliminar evidencia ${ev.fileName}`}
                         onClick={() => handleDeleteEvidence(ev)}
-                        className="text-red-600 hover:underline shrink-0 cursor-pointer"
+                        className="text-red-600 dark:text-red-400 hover:underline shrink-0 cursor-pointer"
                       >
                         Quitar
                       </button>

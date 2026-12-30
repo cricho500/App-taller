@@ -3,16 +3,22 @@ import {
   Database,
   Download,
   HardDrive,
+  Monitor,
+  Moon,
   Save,
+  Sun,
   Trash2,
   Upload,
 } from 'lucide-react';
 import type { BackupInfo, WorkshopSettings } from '../shared/types';
 import { formatCLP } from '../shared/calculations';
 import { api } from '../lib/api';
+import type { ThemePreference } from '../lib/theme';
 
 interface ConfiguracionTabProps {
   settings: WorkshopSettings;
+  themePreference: ThemePreference;
+  onThemeChange: (pref: ThemePreference) => void;
   onSettingsChanged: (next: WorkshopSettings) => void;
   onDatabaseRestored: () => Promise<void>;
   onNotify: (msg: string, type?: 'success' | 'error') => void;
@@ -26,6 +32,8 @@ function formatBytes(bytes: number): string {
 
 export function ConfiguracionTab({
   settings,
+  themePreference,
+  onThemeChange,
   onSettingsChanged,
   onDatabaseRestored,
   onNotify,
@@ -161,8 +169,8 @@ export function ConfiguracionTab({
     <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Left: Workshop Data & Defaults */}
       <form onSubmit={handleSave} className="lg:col-span-7 space-y-6">
-        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-          <h2 className="text-base font-bold text-slate-900 pb-3 border-b border-slate-100">
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 pb-3 border-b border-slate-100 dark:border-slate-800">
             Datos del Taller
           </h2>
 
@@ -234,10 +242,10 @@ export function ConfiguracionTab({
           </div>
 
           {/* Clean Logo Upload & Preview (NO Base64 string exposed!) */}
-          <div className="pt-4 border-t border-slate-100 space-y-2.5">
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
             <span className="field-label">Logo del Taller</span>
             <div className="flex flex-wrap items-center gap-4">
-              <div className="h-20 w-44 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center p-2 overflow-hidden">
+              <div className="h-20 w-44 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 flex items-center justify-center p-2 overflow-hidden">
                 {settings.logoUrl ? (
                   <img
                     src={settings.logoUrl}
@@ -246,7 +254,7 @@ export function ConfiguracionTab({
                     className="max-h-full max-w-full object-contain"
                   />
                 ) : (
-                  <span className="text-xs text-slate-400">Sin logo cargado</span>
+                  <span className="text-xs text-slate-400 dark:text-slate-500">Sin logo cargado</span>
                 )}
               </div>
 
@@ -262,16 +270,16 @@ export function ConfiguracionTab({
                   type="button"
                   disabled={uploadingLogo}
                   onClick={() => logoInputRef.current?.click()}
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer disabled:opacity-60"
                 >
-                  <Upload className="h-4 w-4 text-slate-500" />
+                  <Upload className="h-4 w-4 text-slate-500 dark:text-slate-400" />
                   {uploadingLogo ? 'Subiendo...' : 'Subir Archivo'}
                 </button>
                 {settings.logoUrl ? (
                   <button
                     type="button"
                     onClick={handleRemoveLogo}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" />
                     Quitar
@@ -279,14 +287,14 @@ export function ConfiguracionTab({
                 ) : null}
               </div>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Recomendado: PNG o JPG de buena resolución. Se guarda en disco y se incrusta nítido en el PDF vectorial.
             </p>
           </div>
         </section>
 
-        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-          <h2 className="text-base font-bold text-slate-900 pb-3 border-b border-slate-100">
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 pb-3 border-b border-slate-100 dark:border-slate-800">
             Impuestos, Correlativos e Insumos Base
           </h2>
 
@@ -304,7 +312,7 @@ export function ConfiguracionTab({
                 onChange={(e) => setForm({ ...form, defaultSuppliesNet: e.target.value })}
                 className="field-input font-mono tabular-nums"
               />
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Valor actual: {formatCLP(Number(form.defaultSuppliesNet) || 0)} neto. Cada presupuesto guarda su snapshot para no alterar historiales.
               </p>
             </div>
@@ -395,14 +403,61 @@ export function ConfiguracionTab({
         </section>
       </form>
 
-      {/* Right: SQLite Portable Database & Backups */}
+      {/* Right: Appearance + SQLite Portable Database & Backups */}
       <aside className="lg:col-span-5 space-y-6">
-        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-            <Database className="h-5 w-5 text-[#1D63DC]" />
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+          <div className="pb-3 border-b border-slate-100 dark:border-slate-800">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Apariencia</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Por defecto sigue la configuración del sistema de tu dispositivo.
+            </p>
+          </div>
+
+          <div
+            role="radiogroup"
+            aria-label="Tema de la interfaz"
+            className="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg"
+          >
+            {(
+              [
+                { id: 'system', label: 'Sistema', icon: Monitor },
+                { id: 'light', label: 'Claro', icon: Sun },
+                { id: 'dark', label: 'Oscuro', icon: Moon },
+              ] as const
+            ).map(({ id, label, icon: Icon }) => {
+              const active = themePreference === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => onThemeChange(id)}
+                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                    active
+                      ? 'bg-white dark:bg-slate-950 text-[#1D63DC] dark:text-blue-400 shadow-sm'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            La vista previa del presupuesto permanece en papel blanco para reflejar el PDF final.
+          </p>
+        </section>
+
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <Database className="h-5 w-5 text-[#1D63DC] dark:text-blue-400" />
             <div>
-              <h2 className="text-base font-bold text-slate-900">Base de Datos SQLite</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+                Base de Datos SQLite
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Archivo portable listo para respaldo o migración a Android
               </p>
             </div>
@@ -410,34 +465,38 @@ export function ConfiguracionTab({
 
           <div className="space-y-3 text-xs">
             <div>
-              <div className="font-semibold text-slate-700 mb-1">Archivo SQLite (.db)</div>
-              <div className="font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 break-all">
+              <div className="font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Archivo SQLite (.db)
+              </div>
+              <div className="font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-700 dark:text-slate-300 break-all">
                 {backupInfo?.dbPath || settings.dbPath || 'data/gestor_taller.db'}
               </div>
             </div>
 
             <div>
-              <div className="font-semibold text-slate-700 mb-1">Carpeta de evidencias</div>
-              <div className="font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 break-all">
+              <div className="font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Carpeta de evidencias
+              </div>
+              <div className="font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-700 dark:text-slate-300 break-all">
                 {backupInfo?.evidenceDir || settings.evidenceDir || 'data/evidencias'}
               </div>
             </div>
 
             {backupInfo ? (
               <div className="grid grid-cols-2 gap-2 pt-2">
-                <div className="bg-slate-50 rounded-lg p-3 border border-slate-100">
-                  <div className="text-slate-500">Tamaño DB</div>
-                  <div className="text-sm font-mono font-bold text-slate-900 tabular-nums mt-0.5">
+                <div className="bg-slate-50 dark:bg-slate-950 rounded-lg p-3 border border-slate-100 dark:border-slate-800">
+                  <div className="text-slate-500 dark:text-slate-400">Tamaño DB</div>
+                  <div className="text-sm font-mono font-bold text-slate-900 dark:text-slate-100 tabular-nums mt-0.5">
                     {formatBytes(backupInfo.sizeBytes)}
                   </div>
                 </div>
-                <div className="bg-slate-50 rounded-lg p-3 border border-slate-100">
-                  <div className="text-slate-500">Migración</div>
-                  <div className="text-sm font-mono font-bold text-slate-900 tabular-nums mt-0.5">
+                <div className="bg-slate-50 dark:bg-slate-950 rounded-lg p-3 border border-slate-100 dark:border-slate-800">
+                  <div className="text-slate-500 dark:text-slate-400">Migración</div>
+                  <div className="text-sm font-mono font-bold text-slate-900 dark:text-slate-100 tabular-nums mt-0.5">
                     v{backupInfo.schemaVersion}
                   </div>
                 </div>
-                <div className="col-span-2 bg-slate-50 rounded-lg p-3 border border-slate-100 flex flex-wrap gap-x-3 gap-y-1 text-slate-600 tabular-nums">
+                <div className="col-span-2 bg-slate-50 dark:bg-slate-950 rounded-lg p-3 border border-slate-100 dark:border-slate-800 flex flex-wrap gap-x-3 gap-y-1 text-slate-600 dark:text-slate-300 tabular-nums">
                   <span>{backupInfo.counts.clients} clientes</span>
                   <span>·</span>
                   <span>{backupInfo.counts.vehicles} vehículos</span>
@@ -454,7 +513,7 @@ export function ConfiguracionTab({
             ) : null}
           </div>
 
-          <div className="pt-3 border-t border-slate-100 space-y-2.5">
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
             <button
               type="button"
               onClick={handleExportBackup}
@@ -475,12 +534,12 @@ export function ConfiguracionTab({
               type="button"
               disabled={restoring}
               onClick={() => restoreInputRef.current?.click()}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer disabled:opacity-60"
             >
-              <HardDrive className="h-4 w-4 text-slate-500" />
+              <HardDrive className="h-4 w-4 text-slate-500 dark:text-slate-400" />
               {restoring ? 'Restaurando...' : 'Importar / Restaurar (.db)'}
             </button>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
               Al restaurar se verifica la integridad del archivo SQLite, se crea copia preventiva automática (<span className="font-mono">gestor_taller.prev.db</span>) y se aplican migraciones pendientes.
             </p>
           </div>
